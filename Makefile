@@ -1,9 +1,13 @@
 RUSTUP_TOOLCHAIN ?= stable
 RUN_FEATURES := gpui_platform/runtime_shaders
-PACKAGE := boltz-app
+PACKAGE := dex-app
 
 .PHONY: dev check check-all fmt-check
 
+dex-app-run: dex-app-build
+	cargo run --bin dex-app --manifest-path ./dex-app/Cargo.toml 
+dex-app-build:
+	cargo build --bin dex-app --manifest-path ./dex-app/Cargo.toml 
 dev:
 	RUSTUP_TOOLCHAIN=$(RUSTUP_TOOLCHAIN) cargo run -p $(PACKAGE) --features $(RUN_FEATURES)
 

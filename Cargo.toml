@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "dex-app",
     "crates/app",
     "examples/ui_gallery",
     "crates/collections",

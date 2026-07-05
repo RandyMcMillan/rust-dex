@@ -2245,6 +2245,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "dex-app"
+version = "0.1.0"
+dependencies = [
+ "boltz-component 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-platform 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-icons 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-theme 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-ui 0.1.2",
+ "chrono",
+]
+
+[[package]]
 name = "diff"
 version = "0.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
