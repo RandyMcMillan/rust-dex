@@ -14,7 +14,7 @@ use super::fuzzy::score;
 pub const COMMAND_PALETTE_WIDTH: Pixels = px(600.);
 
 /// A single entry rendered in a [`CommandPalette`]'s results list.
-pub struct CommandItem {
+pub struct CommandPaletteItem {
     label: SharedString,
     subtitle: Option<SharedString>,
     icon: Option<IconName>,
@@ -22,7 +22,7 @@ pub struct CommandItem {
     on_select: Rc<dyn Fn(&mut Window, &mut App)>,
 }
 
-impl CommandItem {
+impl CommandPaletteItem {
     pub fn new(
         label: impl Into<SharedString>,
         on_select: impl Fn(&mut Window, &mut App) + 'static,
@@ -71,13 +71,13 @@ impl CommandItem {
 /// unmount it again.
 pub struct CommandPalette {
     query_input: Entity<TextInput>,
-    items: Vec<CommandItem>,
+    items: Vec<CommandPaletteItem>,
     selected_ix: usize,
     on_dismiss: Option<Rc<dyn Fn(&mut Window, &mut App)>>,
 }
 
 impl CommandPalette {
-    pub fn new(cx: &mut Context<Self>, items: Vec<CommandItem>) -> Self {
+    pub fn new(cx: &mut Context<Self>, items: Vec<CommandPaletteItem>) -> Self {
         let query_input =
             cx.new(|cx| TextInput::new(cx).placeholder("Type a command or search…"));
 
