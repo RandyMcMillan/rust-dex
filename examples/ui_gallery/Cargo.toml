@@ -14,13 +14,21 @@ name = "ui_gallery"
 path = "src/main.rs"
 
 [dependencies]
-component.workspace = true
-gpui.workspace = true
-gpui_platform.workspace = true
-icons.workspace = true
-theme.workspace = true
-ui.workspace = true
+## component.workspace = true
+component = { package = "boltz-component", version = "0.1.0" }
+## gpui.workspace = true
+gpui = { package = "boltz-gpui", version = "0.2.2" }
+## gpui_platform.workspace = true
+gpui_platform = { package = "boltz-gpui-platform", version = "0.1.0" }
+## icons.workspace = true
+icons = { package = "boltz-icons", version = "0.1.0" }
+## theme.workspace = true
+theme = { package = "boltz-theme", version = "0.1.0" }
+## ui.workspace = true
+ui = { package = "boltz-ui", version = "0.1.0" }
 
 [dev-dependencies]
-chrono.workspace = true
-gpui = { workspace = true, features = ["test-support"] }
+## chrono.workspace = true
+chrono = { package = "chrono", version = "0.4" }
+## gpui = { workspace = true, features = ["test-support"] }
+gpui = { package = "boltz-gpui", version = "0.2.2", features = ["test-support"] }
