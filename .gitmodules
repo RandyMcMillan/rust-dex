@@ -1,0 +1,3 @@
+[submodule "gpui_terminal"]
+	path = crates/gpui_terminal
+	url = git@github.com:RandyMcMillan/gpui-terminal.git
