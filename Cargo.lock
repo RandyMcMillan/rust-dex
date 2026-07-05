@@ -614,10 +614,10 @@ dependencies = [
 name = "boltz-app"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
- "boltz-gpui-platform",
- "boltz-theme",
- "boltz-ui",
+ "boltz-gpui 0.2.2",
+ "boltz-gpui-platform 0.1.0",
+ "boltz-theme 0.1.0",
+ "boltz-ui 0.1.1",
 ]
 
 [[package]]
@@ -629,13 +629,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-collections"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4a4c2589e86043c900aa571175766a7df0331b3fbd6b1bbdf5aefd15247cd679"
+dependencies = [
+ "indexmap",
+ "rustc-hash 2.1.2",
+]
+
+[[package]]
 name = "boltz-component"
 version = "0.1.0"
 dependencies = [
- "boltz-collections",
- "boltz-gpui",
- "boltz-theme",
+ "boltz-collections 0.1.0",
+ "boltz-gpui 0.2.2",
+ "boltz-theme 0.1.0",
  "documented",
+ "inventory",
+ "parking_lot",
+ "strum",
+]
+
+[[package]]
+name = "boltz-component"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "161e6453ae4076c4b62ebba29191628911574e1b1d311cf95832fdc8cc8ac094"
+dependencies = [
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-theme 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "inventory",
  "parking_lot",
  "strum",
@@ -644,6 +668,17 @@ dependencies = [
 [[package]]
 name = "boltz-derive-refineable"
 version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "boltz-derive-refineable"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dafe3ed7ec758a9029765ae93e4817097de7da13681879ad4ea99f13b46d37ce"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -675,10 +710,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-font-kit"
+version = "0.14.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41dff4bb2b26e56e810c0d0d827c8174a55c8c6e94eac01c406c60f988e37ae0"
+dependencies = [
+ "bitflags 2.13.0",
+ "byteorder",
+ "core-foundation",
+ "core-graphics",
+ "core-text",
+ "dirs",
+ "dwrote",
+ "float-ord",
+ "freetype-sys",
+ "lazy_static",
+ "libc",
+ "log",
+ "pathfinder_geometry",
+ "pathfinder_simd",
+ "walkdir",
+ "winapi",
+ "yeslogic-fontconfig-sys",
+]
+
+[[package]]
 name = "boltz-fonts-ibm-plex"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
+ "boltz-gpui 0.2.2",
  "rust-embed",
 ]
 
@@ -693,16 +753,16 @@ dependencies = [
  "bindgen",
  "bitflags 2.13.0",
  "block",
- "boltz-collections",
- "boltz-gpui-macros",
- "boltz-gpui-shared-string",
- "boltz-gpui-util",
- "boltz-http-client",
- "boltz-media",
- "boltz-refineable",
- "boltz-scheduler",
- "boltz-sum-tree",
- "boltz-util-macros",
+ "boltz-collections 0.1.0",
+ "boltz-gpui-macros 0.1.0",
+ "boltz-gpui-shared-string 0.1.0",
+ "boltz-gpui-util 0.1.0",
+ "boltz-http-client 0.1.0",
+ "boltz-media 0.1.0",
+ "boltz-refineable 0.1.0",
+ "boltz-scheduler 0.1.0",
+ "boltz-sum-tree 0.1.0",
+ "boltz-util-macros 0.1.0",
  "cbindgen",
  "chrono",
  "cocoa",
@@ -763,6 +823,86 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-gpui"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "972efe8b02ac797b3c01598d403c06d45000b0ed96acbaf3e3d134e9f9daaf6b"
+dependencies = [
+ "anyhow",
+ "async-channel 2.5.0",
+ "async-task",
+ "backtrace",
+ "bindgen",
+ "bitflags 2.13.0",
+ "block",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-shared-string 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-http-client 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-media 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-refineable 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-scheduler 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-sum-tree 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-util-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cbindgen",
+ "chrono",
+ "cocoa",
+ "cocoa-foundation",
+ "core-foundation",
+ "core-foundation-sys",
+ "core-graphics",
+ "core-text",
+ "core-video",
+ "ctor",
+ "derive_more",
+ "embed-resource",
+ "etagere",
+ "foreign-types",
+ "futures",
+ "futures-concurrency",
+ "getrandom 0.3.4",
+ "image",
+ "inventory",
+ "itertools 0.14.0",
+ "log",
+ "lyon",
+ "mach2",
+ "metal",
+ "num_cpus",
+ "objc",
+ "parking",
+ "parking_lot",
+ "pathfinder_geometry",
+ "pin-project",
+ "pollster",
+ "profiling",
+ "proptest",
+ "rand",
+ "raw-window-handle",
+ "regex",
+ "resvg",
+ "schemars",
+ "seahash",
+ "serde",
+ "serde_json",
+ "slotmap",
+ "smallvec",
+ "spin 0.10.0",
+ "stacksafe",
+ "strum",
+ "taffy",
+ "thiserror 2.0.18",
+ "ttf-parser",
+ "url",
+ "usvg",
+ "uuid",
+ "waker-fn",
+ "web-time",
+ "windows 0.61.3",
+]
+
+[[package]]
 name = "boltz-gpui-linux"
 version = "0.1.0"
 dependencies = [
@@ -770,11 +910,11 @@ dependencies = [
  "as-raw-xcb-connection",
  "ashpd",
  "bitflags 2.13.0",
- "boltz-collections",
- "boltz-gpui",
+ "boltz-collections 0.1.0",
+ "boltz-gpui 0.2.2",
  "boltz-gpui-wgpu",
- "boltz-http-client",
- "boltz-util",
+ "boltz-http-client 0.1.0",
+ "boltz-util 0.1.0",
  "bytemuck",
  "calloop",
  "calloop-wayland-source",
@@ -809,17 +949,93 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-gpui-linux"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "841d4e84f0d56429160ce5648772443c8c6df65d824b536165f4568102d34235"
+dependencies = [
+ "anyhow",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-http-client 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "bytemuck",
+ "calloop",
+ "futures",
+ "image",
+ "itertools 0.14.0",
+ "libc",
+ "log",
+ "oo7",
+ "parking_lot",
+ "pathfinder_geometry",
+ "pollster",
+ "profiling",
+ "raw-window-handle",
+ "smallvec",
+ "smol",
+ "strum",
+ "swash",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "boltz-gpui-macos"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-task",
  "block",
- "boltz-collections",
- "boltz-font-kit",
- "boltz-gpui",
- "boltz-media",
- "boltz-util",
+ "boltz-collections 0.1.0",
+ "boltz-font-kit 0.14.1",
+ "boltz-gpui 0.2.2",
+ "boltz-media 0.1.0",
+ "boltz-util 0.1.0",
+ "cbindgen",
+ "cocoa",
+ "core-foundation",
+ "core-foundation-sys",
+ "core-graphics",
+ "core-text",
+ "core-video",
+ "ctor",
+ "derive_more",
+ "dispatch2",
+ "etagere",
+ "foreign-types",
+ "futures",
+ "image",
+ "itertools 0.14.0",
+ "libc",
+ "log",
+ "mach2",
+ "metal",
+ "objc",
+ "objc2-app-kit",
+ "parking_lot",
+ "pathfinder_geometry",
+ "raw-window-handle",
+ "semver",
+ "smallvec",
+ "strum",
+ "uuid",
+]
+
+[[package]]
+name = "boltz-gpui-macos"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "37d50b463543f5fd93de9aff5f41e19ac2d5a1f0c82ce4eea396284152b0c49a"
+dependencies = [
+ "anyhow",
+ "async-task",
+ "block",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-font-kit 0.14.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-media 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "cbindgen",
  "cocoa",
  "core-foundation",
@@ -861,18 +1077,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-gpui-macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0aaa698254a173bde405985c161e9110ff5c952cb7496f9bac4baabd318efb63"
+dependencies = [
+ "heck 0.5.0",
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
 name = "boltz-gpui-platform"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
- "boltz-gpui-linux",
- "boltz-gpui-macos",
- "boltz-gpui-windows",
+ "boltz-gpui 0.2.2",
+ "boltz-gpui-linux 0.1.0",
+ "boltz-gpui-macos 0.1.0",
+ "boltz-gpui-windows 0.1.0",
+]
+
+[[package]]
+name = "boltz-gpui-platform"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a7b10af8710e5b15556220ee6e73151ca832da1f00d57dad2406c9c6ab8c9d1"
+dependencies = [
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-linux 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-macos 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-windows 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
 name = "boltz-gpui-shared-string"
 version = "0.1.0"
+dependencies = [
+ "schemars",
+ "serde",
+ "smol_str",
+]
+
+[[package]]
+name = "boltz-gpui-shared-string"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "301d453e1a95d0d2422b06dacdb6c7a6005f7605275529c9e640ce84a79b8818"
 dependencies = [
  "schemars",
  "serde",
@@ -888,13 +1139,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-gpui-util"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e05ac24f35d2180813ece17fca1e0e3e0939f248ec08c50b233085f44cf6871e"
+dependencies = [
+ "anyhow",
+ "log",
+]
+
+[[package]]
 name = "boltz-gpui-wgpu"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "boltz-collections",
- "boltz-gpui",
- "boltz-gpui-util",
+ "boltz-collections 0.1.0",
+ "boltz-gpui 0.2.2",
+ "boltz-gpui-util 0.1.0",
  "bytemuck",
  "cosmic-text",
  "etagere",
@@ -918,9 +1179,35 @@ name = "boltz-gpui-windows"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "boltz-collections",
- "boltz-gpui",
- "boltz-util",
+ "boltz-collections 0.1.0",
+ "boltz-gpui 0.2.2",
+ "boltz-util 0.1.0",
+ "etagere",
+ "futures",
+ "image",
+ "itertools 0.14.0",
+ "log",
+ "parking_lot",
+ "rand",
+ "raw-window-handle",
+ "smallvec",
+ "uuid",
+ "windows 0.61.3",
+ "windows-core 0.61.2",
+ "windows-numerics 0.2.0",
+ "windows-registry",
+]
+
+[[package]]
+name = "boltz-gpui-windows"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8719a8627e564c7a2e8ee9ed23a066bc3240ae33aaa6f85436993162ddaebce5"
+dependencies = [
+ "anyhow",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "etagere",
  "futures",
  "image",
@@ -945,7 +1232,32 @@ dependencies = [
  "async-compression",
  "async-fs",
  "async-tar",
- "boltz-util",
+ "boltz-util 0.1.0",
+ "bytes",
+ "derive_more",
+ "futures",
+ "http",
+ "http-body",
+ "log",
+ "parking_lot",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "url",
+]
+
+[[package]]
+name = "boltz-http-client"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b9cb1dd0c497a50a861a1d32c075c94990b1d09c432cac3ee58e5882ae32c57"
+dependencies = [
+ "anyhow",
+ "async-compression",
+ "async-fs",
+ "async-tar",
+ "boltz-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "bytes",
  "derive_more",
  "futures",
@@ -964,7 +1276,19 @@ dependencies = [
 name = "boltz-icons"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
+ "boltz-gpui 0.2.2",
+ "rust-embed",
+ "serde",
+ "strum",
+]
+
+[[package]]
+name = "boltz-icons"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a8eb1d4ca77fa5ca1fde71cc803daa6a7794e418bb9ccd7b62e65c995ff6768"
+dependencies = [
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
  "rust-embed",
  "serde",
  "strum",
@@ -975,10 +1299,22 @@ name = "boltz-logging"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "boltz-collections",
+ "boltz-collections 0.1.0",
  "chrono",
  "log",
  "tempfile",
+]
+
+[[package]]
+name = "boltz-logging"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91788aa995d28d4863e76323aeaf370fd5c15890b44d20379d97edef89085e46"
+dependencies = [
+ "anyhow",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "chrono",
+ "log",
 ]
 
 [[package]]
@@ -996,17 +1332,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-media"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e171dbf136aab24d13fbe5ab51a3b96dc6bb36c54571662f144100a3fccf08"
+dependencies = [
+ "anyhow",
+ "bindgen",
+ "core-foundation",
+ "core-video",
+ "ctor",
+ "foreign-types",
+ "metal",
+ "objc",
+]
+
+[[package]]
 name = "boltz-menu"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
+ "boltz-gpui 0.2.2",
+]
+
+[[package]]
+name = "boltz-menu"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7067292ce842a4a6bce09aa9f83ecb87cecdb326ececa95eb784a294d6a1243"
+dependencies = [
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
 name = "boltz-refineable"
 version = "0.1.0"
 dependencies = [
- "boltz-derive-refineable",
+ "boltz-derive-refineable 0.1.0",
+]
+
+[[package]]
+name = "boltz-refineable"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89359fdb7a70ab69aaa46a08045b14d61fa29df46d6a18fc675250f09c6e1b26"
+dependencies = [
+ "boltz-derive-refineable 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -1024,11 +1394,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-scheduler"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17caa818e8e16505034ec1e1691ca385291424c2ec78ccb5974db9861eff2f0a"
+dependencies = [
+ "async-task",
+ "backtrace",
+ "chrono",
+ "flume",
+ "futures",
+ "parking_lot",
+ "rand",
+ "web-time",
+]
+
+[[package]]
 name = "boltz-sum-tree"
 version = "0.1.0"
 dependencies = [
- "boltz-logging",
- "boltz-tracing-facade",
+ "boltz-logging 0.1.0",
+ "boltz-tracing-facade 0.1.0",
  "ctor",
  "heapless",
  "log",
@@ -1039,10 +1425,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-sum-tree"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fb02ce792c4db5a9875644dbe4b1b2af16bea5be7de28d4c7b97bf0355c54fd1"
+dependencies = [
+ "boltz-tracing-facade 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "heapless",
+ "log",
+ "rayon",
+ "tracing",
+]
+
+[[package]]
 name = "boltz-syntax-theme"
 version = "0.1.0"
 dependencies = [
- "boltz-gpui",
+ "boltz-gpui 0.2.2",
+]
+
+[[package]]
+name = "boltz-syntax-theme"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f756740707ab9c5aaafa6c62e528e08b6a3b86b44ec7fa91f5091bfca8ab336"
+dependencies = [
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -1050,10 +1458,32 @@ name = "boltz-theme"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "boltz-collections",
- "boltz-gpui",
- "boltz-refineable",
- "boltz-syntax-theme",
+ "boltz-collections 0.1.0",
+ "boltz-gpui 0.2.2",
+ "boltz-refineable 0.1.0",
+ "boltz-syntax-theme 0.1.0",
+ "palette",
+ "parking_lot",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_json_lenient",
+ "strum",
+ "thiserror 2.0.18",
+ "uuid",
+]
+
+[[package]]
+name = "boltz-theme"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaefd348e21ffab0dd149b173eec9c21894fb1e88efea3094b3278fd07efd5a6"
+dependencies = [
+ "anyhow",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-refineable 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-syntax-theme 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "palette",
  "parking_lot",
  "schemars",
@@ -1069,8 +1499,8 @@ dependencies = [
 name = "boltz-tracing-facade"
 version = "0.1.0"
 dependencies = [
- "boltz-logging",
- "boltz-tracing-facade-macros",
+ "boltz-logging 0.1.0",
+ "boltz-tracing-facade-macros 0.1.0",
  "tracing",
  "tracing-subscriber",
  "tracing-tracy",
@@ -1078,21 +1508,63 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-tracing-facade"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4cea1b0ee44f043e2ad1d055b96c39e92af6118ac55783888a129443e25db120"
+dependencies = [
+ "boltz-logging 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-tracing-facade-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "boltz-tracing-facade-macros"
 version = "0.1.0"
+
+[[package]]
+name = "boltz-tracing-facade-macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64b9b3faa12426c572657747733be3ff48bd2cafc8309b817b8c7b455172bc76"
 
 [[package]]
 name = "boltz-ui"
 version = "0.1.1"
 dependencies = [
- "boltz-component",
- "boltz-gpui",
- "boltz-gpui-macros",
- "boltz-gpui-util",
- "boltz-icons",
- "boltz-menu",
- "boltz-theme",
- "boltz-ui-macros",
+ "boltz-component 0.1.0",
+ "boltz-gpui 0.2.2",
+ "boltz-gpui-macros 0.1.0",
+ "boltz-gpui-util 0.1.0",
+ "boltz-icons 0.1.0",
+ "boltz-menu 0.1.0",
+ "boltz-theme 0.1.0",
+ "boltz-ui-macros 0.1.0",
+ "chrono",
+ "documented",
+ "itertools 0.14.0",
+ "schemars",
+ "serde",
+ "smallvec",
+ "strum",
+ "windows 0.61.3",
+]
+
+[[package]]
+name = "boltz-ui"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ae593516ce9dca4d7d04221bcf980a6680c67351cb5afcffd96f8f12cabaf49f"
+dependencies = [
+ "boltz-component 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-icons 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-menu 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-theme 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-ui-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "chrono",
  "documented",
  "itertools 0.14.0",
@@ -1107,8 +1579,18 @@ dependencies = [
 name = "boltz-ui-macros"
 version = "0.1.0"
 dependencies = [
- "boltz-component",
- "boltz-ui",
+ "boltz-component 0.1.0",
+ "boltz-ui 0.1.1",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "boltz-ui-macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98ee359afa5d611e4b4ff86aaf91a1656ee0f9bdb8d35bd5f78bb5cb3bff6fbf"
+dependencies = [
  "quote",
  "syn",
 ]
@@ -1120,9 +1602,9 @@ dependencies = [
  "anyhow",
  "async-fs",
  "async_zip",
- "boltz-collections",
- "boltz-gpui-util",
- "boltz-util-macros",
+ "boltz-collections 0.1.0",
+ "boltz-gpui-util 0.1.0",
+ "boltz-util-macros 0.1.0",
  "command-fds",
  "dirs",
  "dunce",
@@ -1156,8 +1638,58 @@ dependencies = [
 ]
 
 [[package]]
+name = "boltz-util"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c9af250683db793c740568ec2a1b19be5a70718233519cbfeda344d51cb023e"
+dependencies = [
+ "anyhow",
+ "async-fs",
+ "async_zip",
+ "boltz-collections 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-util 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "command-fds",
+ "dirs",
+ "dunce",
+ "futures",
+ "futures-lite 1.13.0",
+ "globset",
+ "itertools 0.14.0",
+ "libc",
+ "log",
+ "mach2",
+ "nix 0.29.0",
+ "percent-encoding",
+ "regex",
+ "rust-embed",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_json_lenient",
+ "shlex 1.3.0",
+ "smol",
+ "take-until",
+ "tempfile",
+ "tendril",
+ "unicase",
+ "url",
+ "walkdir",
+ "which",
+]
+
+[[package]]
 name = "boltz-util-macros"
 version = "0.1.0"
+dependencies = [
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "boltz-util-macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "025c739e06840c51827bd219db21a5478b3d53c30c905578dbe7164940f874c1"
 dependencies = [
  "quote",
  "syn",
@@ -5680,12 +6212,12 @@ dependencies = [
 name = "ui_gallery"
 version = "0.1.0"
 dependencies = [
- "boltz-component",
- "boltz-gpui",
- "boltz-gpui-platform",
- "boltz-icons",
- "boltz-theme",
- "boltz-ui",
+ "boltz-component 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-gpui-platform 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-icons 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-theme 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "boltz-ui 0.1.2",
  "chrono",
 ]
 
